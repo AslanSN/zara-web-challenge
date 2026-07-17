@@ -8,6 +8,7 @@ import {
 } from '@/contexts/CharactersContext/utils/predicates'
 import styled from 'styled-components'
 import useDebounce from '@/components/hooks/useDebounce'
+import ApiError from '@/components/common/ApiError/ApiError'
 import styles from './CharactersList.module.scss'
 import CharacterCard from '../CharacterCard/CharacterCard'
 
@@ -79,7 +80,7 @@ const CharactersList = () => {
 	}, [debouncedHasNotFoundFilteredCharacters, fetchNextPage])
 
 	if (error) {
-		return <p>Error: {error}</p>
+		return <ApiError message={error} />
 	}
 
 	return (

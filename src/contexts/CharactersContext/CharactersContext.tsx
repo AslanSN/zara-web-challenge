@@ -60,7 +60,13 @@ export const CharactersContextProvider: React.FC<{
 
 	const fetchNextPage = useCallback(async (): Promise<void> => {
 		const hasNotEmptySearchTerm = state.searchTerm !== ''
-		if (state.isLoading || (!state.hasMore && !hasNotEmptySearchTerm)) return
+		// Si una petición ya falló, no reintentamos en bucle mientras el error siga activo.
+		if (
+			state.isLoading ||
+			state.error !== null ||
+			(!state.hasMore && !hasNotEmptySearchTerm)
+		)
+			return
 
 		dispatch({ type: 'FETCH_START' })
 		try {
@@ -105,6 +111,7 @@ export const CharactersContextProvider: React.FC<{
 		state.hasMore,
 		state.limit,
 		state.offset,
+		state.error,
 	])
 
 	const fetchCharacterImages = useCallback(
