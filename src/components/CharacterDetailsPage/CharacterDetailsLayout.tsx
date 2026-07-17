@@ -1,6 +1,7 @@
 import { useCharacters } from '@/contexts/CharactersContext/hooks/useCharacters'
 import { useEffect } from 'react'
 import styled from 'styled-components'
+import ApiError from '@/components/common/ApiError/ApiError'
 import CharacterHeader from './CharacterHeader/CharacterHeader'
 import ComicsList from './ComicsList/ComicsList'
 import styles from './CharacterDetailsLayout.module.scss'
@@ -34,8 +35,7 @@ const CharacterDetailsLayout = () => {
 	if (isLoading) return <MessageForUser>Loading...</MessageForUser>
 	if (!selectedCharacter)
 		return <MessageForUser>No character selected</MessageForUser>
-	if (error)
-		return <MessageForUser>We had an error, try again later</MessageForUser>
+	if (error) return <ApiError message={error} />
 
 	const characterPath = selectedCharacter
 		? `${selectedCharacter.thumbnail.path}.${selectedCharacter.thumbnail.extension}`
